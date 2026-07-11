@@ -6,7 +6,9 @@ from pptx.enum.text import PP_ALIGN
 import json
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PPT_PATH = os.path.join(BASE_DIR, "AI_Smart_Healthcare_Assistant_Presentation.pptx")
+PPT_PATH = os.path.join(BASE_DIR, "docs", "AI_Smart_Healthcare_Assistant_Presentation.pptx")
+# Ensure docs directory exists
+os.makedirs(os.path.dirname(PPT_PATH), exist_ok=True)
 METRICS_PATH = os.path.join(BASE_DIR, "models", "model_comparison.json")
 
 def create_presentation():
