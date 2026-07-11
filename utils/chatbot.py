@@ -90,7 +90,7 @@ class MedicalChatbot:
         cleaned_query = self.clean_text(user_query)
         
         # Check if the query is a general greeting
-        greetings = ["hi", "hello", "hey", "assalam", "salam", "aoa", "greetings", "help"]
+        greetings = ["hi", "hy", "hii", "hey", "hello", "hlo", "salam", "assalam", "aoa", "yo", "greetings", "help", "hola"]
         if any(word in cleaned_query.split() for word in greetings):
             return (
                 "👋 **Hello! I am your AI Medical Assistant.**\n\n"
