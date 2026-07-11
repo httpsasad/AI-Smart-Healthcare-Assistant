@@ -1,0 +1,576 @@
+{
+    "Fungal infection": {
+        "description": "A skin infection caused by a fungus, leading to irritation, redness, and flaking of the skin.",
+        "precautions": [
+            "Keep skin clean and dry",
+            "Use antifungal creams",
+            "Avoid sharing personal items like towels",
+            "Wear loose clothing"
+        ],
+        "diet": {
+            "recommend": "Yogurt, garlic, ginger, leafy greens",
+            "avoid": "Sugar, yeast-containing foods, processed carbs"
+        },
+        "risk_level": "Low"
+    },
+    "Allergy": {
+        "description": "An immune response to foreign substances like pollen, dust, or certain foods.",
+        "precautions": [
+            "Avoid known allergens",
+            "Use antihistamines",
+            "Keep indoor air clean",
+            "Wash hands and face regularly"
+        ],
+        "diet": {
+            "recommend": "Citrus fruits, berries, green tea, omega-3 rich fish",
+            "avoid": "Dairy, food additives, artificial preservatives"
+        },
+        "risk_level": "Low"
+    },
+    "GERD": {
+        "description": "Gastroesophageal reflux disease, where stomach acid flows back into the esophagus, causing heartburn.",
+        "precautions": [
+            "Avoid lying down immediately after eating",
+            "Eat smaller meals",
+            "Elevate head while sleeping",
+            "Avoid tight clothing"
+        ],
+        "diet": {
+            "recommend": "Oatmeal, bananas, melons, lean meats, ginger",
+            "avoid": "Spicy food, caffeine, chocolate, citrus, tomatoes"
+        },
+        "risk_level": "Moderate"
+    },
+    "Chronic cholestasis": {
+        "description": "A condition where bile flow from the liver is reduced or stopped, causing jaundice and itching.",
+        "precautions": [
+            "Consult a gastroenterologist",
+            "Avoid alcohol completely",
+            "Use skin moisturizers for itching",
+            "Monitor liver functions"
+        ],
+        "diet": {
+            "recommend": "Fat-soluble vitamins (A, D, E, K), MCT oil, lean proteins",
+            "avoid": "High-fat meals, alcohol, raw shellfish"
+        },
+        "risk_level": "High"
+    },
+    "Drug Reaction": {
+        "description": "An adverse reaction to a medication, manifesting as skin rashes or systemic symptoms.",
+        "precautions": [
+            "Stop the suspected medication immediately",
+            "Consult your prescribing doctor",
+            "Seek emergency help if breathing is difficult",
+            "Document the drug name for future reference"
+        ],
+        "diet": {
+            "recommend": "Water (lots of fluids), plain broths, mild fruits",
+            "avoid": "Alcohol, processed foods, potential food allergens"
+        },
+        "risk_level": "Moderate"
+    },
+    "Peptic ulcer disease": {
+        "description": "Sores that develop on the lining of the stomach, lower esophagus, or small intestine.",
+        "precautions": [
+            "Avoid NSAID painkillers",
+            "Limit alcohol and smoking",
+            "Reduce stress levels",
+            "Eat on a regular schedule"
+        ],
+        "diet": {
+            "recommend": "Cabbage, broccoli, apples, olive oil, probiotic yogurt",
+            "avoid": "Spicy food, black pepper, caffeine, citrus fruits"
+        },
+        "risk_level": "Moderate"
+    },
+    "AIDS": {
+        "description": "Acquired Immunodeficiency Syndrome, a chronic, potentially life-threatening condition caused by HIV.",
+        "precautions": [
+            "Take prescribed antiretroviral therapy (ART)",
+            "Practice safe sexual relations",
+            "Avoid raw/undercooked foods",
+            "Regular health checkups"
+        ],
+        "diet": {
+            "recommend": "High protein foods, eggs, beans, clean cooked vegetables",
+            "avoid": "Unpasteurized dairy, raw eggs, raw meat"
+        },
+        "risk_level": "High"
+    },
+    "Diabetes": {
+        "description": "A chronic disease that affects how the body turns food into energy, leading to high blood sugar.",
+        "precautions": [
+            "Monitor blood glucose levels regularly",
+            "Take insulin or oral medication",
+            "Exercise daily",
+            "Inspect feet for injuries"
+        ],
+        "diet": {
+            "recommend": "Fiber-rich whole grains, beans, leafy greens, berries, nuts",
+            "avoid": "Sugary beverages, white bread, processed snacks, high glycemic foods"
+        },
+        "risk_level": "High"
+    },
+    "Gastroenteritis": {
+        "description": "Inflammation of the stomach and intestines, typically resulting from bacterial or viral infection, causing vomiting and diarrhea.",
+        "precautions": [
+            "Keep hydrated with ORS fluids",
+            "Wash hands thoroughly",
+            "Avoid contact with infected people",
+            "Eat bland foods"
+        ],
+        "diet": {
+            "recommend": "Bananas, rice, applesauce, toast (BRAT diet), water, broth",
+            "avoid": "Dairy, greasy foods, caffeine, sugar-heavy juices"
+        },
+        "risk_level": "Moderate"
+    },
+    "Bronchial Asthma": {
+        "description": "A respiratory condition marked by spasms in the bronchi of the lungs, causing difficulty in breathing.",
+        "precautions": [
+            "Use prescribed inhalers",
+            "Avoid dust, pollen, and pet dander",
+            "Avoid sudden temperature changes",
+            "Keep rescue inhaler handy at all times"
+        ],
+        "diet": {
+            "recommend": "Foods rich in vitamins D and C, magnesium (spinach, seeds), carrots",
+            "avoid": "Sulfites (in dried fruit/wine), processed foods, cold drinks"
+        },
+        "risk_level": "High"
+    },
+    "Hypertension": {
+        "description": "High blood pressure, which can lead to severe health complications like heart attack and stroke.",
+        "precautions": [
+            "Reduce salt intake in diet",
+            "Exercise regularly",
+            "Manage stress",
+            "Avoid smoking and heavy alcohol consumption"
+        ],
+        "diet": {
+            "recommend": "DASH diet: leafy greens, berries, skim milk, garlic, olive oil",
+            "avoid": "High-sodium foods, canned soups, pickles, red meat, saturated fats"
+        },
+        "risk_level": "High"
+    },
+    "Migraine": {
+        "description": "A neurological condition characterized by intense, debilitating headaches, often accompanied by nausea and light sensitivity.",
+        "precautions": [
+            "Identify and avoid triggers (e.g. bright lights, noise)",
+            "Maintain consistent sleep cycles",
+            "Stay well hydrated",
+            "Rest in a dark, quiet room during an attack"
+        ],
+        "diet": {
+            "recommend": "Magnesium-rich foods (almonds, spinach), ginger tea, water",
+            "avoid": "Aged cheese, chocolate, artificial sweeteners, red wine, MSG"
+        },
+        "risk_level": "Moderate"
+    },
+    "Cervical spondylosis": {
+        "description": "Age-related wear and tear affecting the spinal disks in your neck, leading to neck pain and stiffness.",
+        "precautions": [
+            "Maintain good posture while sitting",
+            "Perform neck stretching exercises",
+            "Use a supportive neck pillow",
+            "Avoid carrying heavy loads on shoulders"
+        ],
+        "diet": {
+            "recommend": "Anti-inflammatory foods, ginger, turmeric, calcium-rich foods",
+            "avoid": "Refined sugars, trans fats, processed foods"
+        },
+        "risk_level": "Moderate"
+    },
+    "Paralysis (brain hemorrhage)": {
+        "description": "Loss of muscle function in part of the body, caused here by bleeding inside the brain.",
+        "precautions": [
+            "Seek immediate emergency medical attention",
+            "Control blood pressure",
+            "Engage in physical therapy as advised",
+            "Do not give oral items if swallowing is impaired"
+        ],
+        "diet": {
+            "recommend": "Soft or pureed nutrient-dense foods (if swallowing permits), omega-3s",
+            "avoid": "High-sodium foods, saturated fats, refined sugars"
+        },
+        "risk_level": "High"
+    },
+    "Jaundice": {
+        "description": "Yellowing of the skin and eyes caused by an excess of pigment bilirubin, indicating liver/bile duct problems.",
+        "precautions": [
+            "Get plenty of rest",
+            "Drink warm boiled water",
+            "Avoid oily and heavy foods",
+            "Take liver supplements if prescribed"
+        ],
+        "diet": {
+            "recommend": "Barley water, fresh fruits, vegetables, green tea, lean protein",
+            "avoid": "Fried food, oil, ghee, butter, heavy spices, alcohol"
+        },
+        "risk_level": "High"
+    },
+    "Malaria": {
+        "description": "A serious and sometimes fatal disease spread by infected mosquitoes, causing fever, chills, and flu-like illness.",
+        "precautions": [
+            "Take prescribed antimalarial medications",
+            "Use mosquito nets and repellents",
+            "Remove standing water near home",
+            "Wear long sleeves and pants"
+        ],
+        "diet": {
+            "recommend": "Hydrating fluids, high-calorie foods, boiled rice, soft apples",
+            "avoid": "Spicy, oily foods, high-fiber raw veggies during fever"
+        },
+        "risk_level": "High"
+    },
+    "Chicken pox": {
+        "description": "A highly contagious viral infection causing an itchy, blister-like rash on the skin.",
+        "precautions": [
+            "Avoid scratching the blisters (causes scarring)",
+            "Isolate to prevent spreading",
+            "Use calamine lotion for itching",
+            "Take lukewarm oatmeal baths"
+        ],
+        "diet": {
+            "recommend": "Soft, cool, bland foods, water, coconut water",
+            "avoid": "Spicy, salty, acidic foods (can irritate mouth sores)"
+        },
+        "risk_level": "Moderate"
+    },
+    "Dengue": {
+        "description": "A mosquito-borne viral disease causing high fever, severe body aches, joint pains, and potential bleeding.",
+        "precautions": [
+            "Monitor platelet counts regularly",
+            "Take paracetamol (NOT ibuprofen/aspirin)",
+            "Stay hydrated with electrolyte-rich fluids",
+            "Use mosquito nets"
+        ],
+        "diet": {
+            "recommend": "Papaya leaf extract, coconut water, fresh juices, pomegranate",
+            "avoid": "Dark-colored foods (mimics bleeding), oily, spicy foods"
+        },
+        "risk_level": "High"
+    },
+    "Typhoid": {
+        "description": "A bacterial infection spread through contaminated food and water, causing high fever, weakness, and abdominal pain.",
+        "precautions": [
+            "Complete full course of antibiotics",
+            "Drink ONLY boiled/bottled water",
+            "Eat thoroughly cooked hot foods",
+            "Maintain strict hand hygiene"
+        ],
+        "diet": {
+            "recommend": "Soft rice, porridges, bananas, clear broths, boiled eggs",
+            "avoid": "Raw fruits and vegetables, street foods, spicy/greasy items"
+        },
+        "risk_level": "High"
+    },
+    "hepatitis A": {
+        "description": "A highly contagious liver infection caused by the hepatitis A virus, usually spread through contaminated food/water.",
+        "precautions": [
+            "Get plenty of rest",
+            "Drink clean, filtered water",
+            "Avoid alcohol and medications toxic to liver",
+            "Avoid sharing meals"
+        ],
+        "diet": {
+            "recommend": "Frequent small light meals, whole grains, non-fat yogurt, water",
+            "avoid": "Greasy foods, processed meats, alcohol, butter"
+        },
+        "risk_level": "Moderate"
+    },
+    "Hepatitis B": {
+        "description": "A serious liver infection caused by the hepatitis B virus, transmitted through blood or bodily fluids.",
+        "precautions": [
+            "Consult a specialist for antiviral treatment",
+            "Avoid alcohol",
+            "Do not share needles or personal grooming items",
+            "Vaccinate close contacts"
+        ],
+        "diet": {
+            "recommend": "Leafy greens, whole grains, nuts, lean proteins",
+            "avoid": "Iron-rich supplements (unless advised), alcohol, saturated fats"
+        },
+        "risk_level": "High"
+    },
+    "Hepatitis C": {
+        "description": "An infection caused by the hepatitis C virus that attacks the liver and leads to inflammation, spread through infected blood.",
+        "precautions": [
+            "Engage in antiviral therapy",
+            "Avoid alcohol completely",
+            "Do not share razors or toothbrushes",
+            "Monitor liver health"
+        ],
+        "diet": {
+            "recommend": "Fresh fruits, vegetables, olive oil, beans, green tea",
+            "avoid": "Raw seafood, alcohol, salty processed foods"
+        },
+        "risk_level": "High"
+    },
+    "Hepatitis D": {
+        "description": "A liver disease that only occurs in people who are already infected with Hepatitis B, leading to severe liver damage.",
+        "precautions": [
+            "Requires specialist care",
+            "Vaccination for Hep B prevents Hep D",
+            "Avoid alcohol",
+            "Regular liver monitoring"
+        ],
+        "diet": {
+            "recommend": "Bland, low-sodium, nutrient-dense diet, water",
+            "avoid": "Alcohol, high-fat foods, artificial preservatives"
+        },
+        "risk_level": "High"
+    },
+    "Hepatitis E": {
+        "description": "A liver infection caused by the Hepatitis E virus, commonly transmitted through contaminated drinking water.",
+        "precautions": [
+            "Avoid contaminated water",
+            "Supportive care and rest",
+            "Avoid alcohol",
+            "Extra precaution for pregnant women"
+        ],
+        "diet": {
+            "recommend": "Clean water, fresh fruit juices, plain rice, clear soups",
+            "avoid": "Alcohol, heavy oils, raw foods, street foods"
+        },
+        "risk_level": "High"
+    },
+    "Alcoholic hepatitis": {
+        "description": "Liver inflammation caused by drinking excessive amounts of alcohol over many years.",
+        "precautions": [
+            "Stop drinking alcohol IMMEDIATELY",
+            "Nutritional therapy is essential",
+            "Consult a hepatologist",
+            "Regular liver scans"
+        ],
+        "diet": {
+            "recommend": "High-calorie, nutrient-dense meals, protein-rich foods (if tolerated)",
+            "avoid": "Alcohol, high-sodium foods, saturated fats"
+        },
+        "risk_level": "High"
+    },
+    "Tuberculosis": {
+        "description": "A potentially serious infectious bacterial disease that mainly affects the lungs.",
+        "precautions": [
+            "Complete the entire 6-month drug regimen",
+            "Wear a mask to prevent spreading",
+            "Ensure good room ventilation",
+            "Avoid public spaces initially"
+        ],
+        "diet": {
+            "recommend": "High protein, eggs, milk, nuts, vitamin D, green leafy vegetables",
+            "avoid": "Alcohol, tobacco, caffeine, refined white flour products"
+        },
+        "risk_level": "High"
+    },
+    "Common Cold": {
+        "description": "A viral infection of the upper respiratory tract, causing runny nose, sore throat, and cough.",
+        "precautions": [
+            "Drink plenty of warm fluids",
+            "Wash hands regularly",
+            "Get adequate rest",
+            "Use saline nasal sprays"
+        ],
+        "diet": {
+            "recommend": "Warm chicken soup, hot herbal tea, honey, ginger, citrus fruits",
+            "avoid": "Cold drinks, dairy (if it increases mucus), sugary items"
+        },
+        "risk_level": "Low"
+    },
+    "Pneumonia": {
+        "description": "An infection that inflames the air sacs in one or both lungs, which may fill with fluid or pus.",
+        "precautions": [
+            "Take prescribed antibiotics or antivirals",
+            "Get plenty of rest",
+            "Use a humidifier",
+            "Seek immediate help for shortness of breath"
+        ],
+        "diet": {
+            "recommend": "Warm broths, water, foods rich in Vitamin C, turmeric milk",
+            "avoid": "Cold items, processed foods, carbonated beverages"
+        },
+        "risk_level": "High"
+    },
+    "Dimorphic hemmorhoids(piles)": {
+        "description": "Swollen and inflamed veins in the anus and lower rectum, causing discomfort and bleeding during bowel movements.",
+        "precautions": [
+            "Avoid straining during bowel movements",
+            "Use a stool softener if needed",
+            "Take warm sitz baths",
+            "Do not sit for prolonged periods"
+        ],
+        "diet": {
+            "recommend": "High-fiber foods, whole grains, lentils, prunes, plenty of water",
+            "avoid": "Spicy food, processed foods, bakery items, red meat"
+        },
+        "risk_level": "Moderate"
+    },
+    "Heart attack": {
+        "description": "A medical emergency where flow of blood to the heart is severely blocked, causing chest pain and damage to heart muscle.",
+        "precautions": [
+            "Call emergency medical services immediately",
+            "Chew an aspirin if recommended by medical professionals",
+            "Stay calm and sit down",
+            "Know CPR procedures"
+        ],
+        "diet": {
+            "recommend": "Omega-3 rich foods, oats, berries, nuts, olive oil",
+            "avoid": "Saturated fats, trans fats, high salt, refined sugar, fast food"
+        },
+        "risk_level": "High"
+    },
+    "Varicose veins": {
+        "description": "Gnarled, enlarged veins, most commonly appearing in the legs and feet.",
+        "precautions": [
+            "Avoid standing or sitting for long periods",
+            "Elevate legs when resting",
+            "Wear compression stockings",
+            "Exercise regularly to improve circulation"
+        ],
+        "diet": {
+            "recommend": "High-fiber foods, berries, citrus fruits, onions, garlic (flavonoids)",
+            "avoid": "Salty foods, refined grains, canned goods"
+        },
+        "risk_level": "Moderate"
+    },
+    "Hypothyroidism": {
+        "description": "A condition in which the thyroid gland doesn't produce enough thyroid hormone, slowing metabolism.",
+        "precautions": [
+            "Take daily thyroid hormone replacement medication",
+            "Monitor hormone levels regularly",
+            "Avoid taking pills with calcium/iron",
+            "Maintain regular sleep patterns"
+        ],
+        "diet": {
+            "recommend": "Iodized salt, eggs, seafood, Brazil nuts, dairy",
+            "avoid": "Soy products, cruciferous vegetables (raw cabbage/broccoli) in excess, gluten (if sensitive)"
+        },
+        "risk_level": "Moderate"
+    },
+    "Hyperthyroidism": {
+        "description": "A condition in which the thyroid gland produces too much thyroid hormone, accelerating metabolism.",
+        "precautions": [
+            "Take prescribed antithyroid medications",
+            "Monitor heart rate",
+            "Reduce stress levels",
+            "Protect eyes from irritation/light"
+        ],
+        "diet": {
+            "recommend": "Cruciferous vegetables (cabbage, broccoli), berries, dairy",
+            "avoid": "Highly iodized foods, seaweed, kelp, excessive caffeine"
+        },
+        "risk_level": "Moderate"
+    },
+    "Hypoglycemia": {
+        "description": "A condition characterized by abnormally low blood glucose (sugar) levels, causing shaking, sweating, and confusion.",
+        "precautions": [
+            "Carry fast-acting sugar (candy, juice) at all times",
+            "Eat meals on a regular schedule",
+            "Adjust insulin dose as directed by doctor",
+            "Educate family/friends on symptoms"
+        ],
+        "diet": {
+            "recommend": "Balanced complex carbs, whole grains, nuts, proteins",
+            "avoid": "Skipping meals, simple sugars on empty stomach without protein"
+        },
+        "risk_level": "High"
+    },
+    "Osteoarthristis": {
+        "description": "A degenerative joint disease where the cartilage that cushions the ends of bones wears down over time.",
+        "precautions": [
+            "Maintain a healthy weight",
+            "Do low-impact exercise (swimming, cycling)",
+            "Use joint supports/braces",
+            "Apply hot/cold packs for pain relief"
+        ],
+        "diet": {
+            "recommend": "Omega-3 fish oil, ginger, garlic, cherries, green tea",
+            "avoid": "Sugars, trans fats, saturated fats, nightshade vegetables (if trigger)"
+        },
+        "risk_level": "Moderate"
+    },
+    "Arthritis": {
+        "description": "Inflammation of one or more joints, causing pain, swelling, and stiffness.",
+        "precautions": [
+            "Keep moving with gentle exercises",
+            "Protect joints from strain",
+            "Take anti-inflammatory medications",
+            "Maintain healthy weight"
+        ],
+        "diet": {
+            "recommend": "Turmeric, ginger, olive oil, leafy greens, walnuts",
+            "avoid": "Processed food, refined flour, sugars, excessive dairy"
+        },
+        "risk_level": "Moderate"
+    },
+    "(vertigo) Paroymsal  Positional Vertigo": {
+        "description": "A type of vertigo triggered by specific head movements, causing a spinning sensation and imbalance.",
+        "precautions": [
+            "Lie down immediately when spinning occurs",
+            "Avoid sudden head movements",
+            "Perform Epley maneuver (if instructed)",
+            "Do not drive during episodes"
+        ],
+        "diet": {
+            "recommend": "Stay hydrated, ginger, nuts, whole grains",
+            "avoid": "High-salt foods, caffeine, alcohol, nicotine"
+        },
+        "risk_level": "Moderate"
+    },
+    "Acne": {
+        "description": "A skin condition that occurs when hair follicles become plugged with oil and dead skin cells, causing pimples.",
+        "precautions": [
+            "Wash face twice daily with mild cleanser",
+            "Avoid touching or squeezing pimples",
+            "Use non-comedogenic makeup",
+            "Keep hair clean and off face"
+        ],
+        "diet": {
+            "recommend": "Zinc-rich foods, nuts, legumes, orange/yellow fruits, water",
+            "avoid": "Skim milk, high-glycemic sweet foods, deep fried items"
+        },
+        "risk_level": "Low"
+    },
+    "Urinary tract infection": {
+        "description": "An infection in any part of the urinary system, most commonly the bladder and urethra.",
+        "precautions": [
+            "Drink plenty of water",
+            "Wipe from front to back after using toilet",
+            "Urinate shortly after intercourse",
+            "Avoid irritating feminine products"
+        ],
+        "diet": {
+            "recommend": "Unsweetened cranberry juice, water, probiotic yogurt",
+            "avoid": "Spicy food, alcohol, caffeine, carbonated drinks"
+        },
+        "risk_level": "Moderate"
+    },
+    "Psoriasis": {
+        "description": "A skin disease that causes red, itchy scaly patches, most commonly on the knees, elbows, trunk, and scalp.",
+        "precautions": [
+            "Moisturize skin daily",
+            "Get moderate sun exposure",
+            "Avoid skin injuries and cuts",
+            "Identify and manage stress triggers"
+        ],
+        "diet": {
+            "recommend": "Fatty fish (salmon, tuna), olive oil, avocados, carrots",
+            "avoid": "Red meat, dairy, gluten, alcohol, nightshades (tomatoes)"
+        },
+        "risk_level": "Moderate"
+    },
+    "Impetigo": {
+        "description": "A highly contagious bacterial skin infection, causing sores and crusts on the face and hands.",
+        "precautions": [
+            "Wash sores gently with soap and water",
+            "Apply prescribed antibiotic ointment",
+            "Avoid touching sores",
+            "Wash hands, clothes, and towels daily"
+        ],
+        "diet": {
+            "recommend": "High vitamin C foods, garlic, onion, water",
+            "avoid": "Sugary snacks, dairy (if it increases inflammation)"
+        },
+        "risk_level": "Moderate"
+    }
+}
