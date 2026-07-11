@@ -1,6 +1,7 @@
 import os
 import json
 import re
+from data.generate_dataset import SYMPTOMS, DISEASE_SYMPTOMS_MAP
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INFO_PATH = os.path.join(BASE_DIR, 'data', 'disease_info.json')
@@ -62,7 +63,18 @@ SYMPTOM_PATTERNS = {
     ]
 }
 
+# Pre-compile the regex patterns on module load for optimal search performance
+COMPILED_PATTERNS = {
+    sym: [re.compile(pat, re.IGNORECASE) for pat in patterns]
+    for sym, patterns in SYMPTOM_PATTERNS.items()
+}
+
 class MedicalChatbot:
+    """
+    Bilingual (English + Roman Urdu) Retrieval-Augmented Generation (RAG) Chatbot.
+    Uses regex patterns to identify symptom profiles and queries the local JSON 
+    knowledge base for clinical facts, precautions, and dietary recommendations.
+    """
     def __init__(self):
         self.knowledge_base = {}
         self.load_knowledge_base()
@@ -108,16 +120,15 @@ class MedicalChatbot:
         matched_symptoms = set()
         
         # 1. Check for raw English symptom keywords
-        from data.generate_dataset import SYMPTOMS
         for sym in SYMPTOMS:
             sym_clean = sym.replace("_", " ")
             if sym_clean in cleaned_query or sym in cleaned_query:
                 matched_symptoms.add(sym)
                 
-        # 2. Check for regex-based symptom patterns (bilingual)
-        for sym_key, patterns in SYMPTOM_PATTERNS.items():
+        # 2. Check for regex-based symptom patterns (bilingual, optimized pre-compiled regex search)
+        for sym_key, patterns in COMPILED_PATTERNS.items():
             for pattern in patterns:
-                if re.search(pattern, cleaned_query):
+                if pattern.search(cleaned_query):
                     matched_symptoms.add(sym_key)
                     break
 
@@ -125,8 +136,6 @@ class MedicalChatbot:
         if matched_symptoms:
             # Score diseases by how many of their key symptoms are matched
             disease_scores = {}
-            from data.generate_dataset import DISEASE_SYMPTOMS_MAP
-            
             for disease, syms in DISEASE_SYMPTOMS_MAP.items():
                 overlap = len(matched_symptoms.intersection(syms))
                 if overlap > 0:
