@@ -12,7 +12,15 @@ os.makedirs(os.path.dirname(PPT_PATH), exist_ok=True)
 METRICS_PATH = os.path.join(BASE_DIR, "models", "model_comparison.json")
 
 def create_presentation():
+    """
+    Generate an 8-slide, premium widescreen (16:9) PowerPoint presentation 
+    for the AI Smart Healthcare Assistant project.
+    """
     prs = Presentation()
+    
+    # Configure widescreen 16:9 dimensions
+    prs.slide_width = Inches(13.333)
+    prs.slide_height = Inches(7.5)
     
     # Custom color palette (Navy Blue and Teal)
     c_navy = RGBColor(30, 58, 138)
@@ -28,7 +36,7 @@ def create_presentation():
         run.font.bold = bold
         run.font.color.rgb = color
 
-    # Slide 1: Title Slide (Blank Layout, custom design)
+    # Slide 1: Title Slide (Blank Layout, custom widescreen design)
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     
     # Background card
@@ -41,21 +49,21 @@ def create_presentation():
     background.line.color.rgb = c_navy
     
     # Title Text Box
-    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(2.0), Inches(9.0), Inches(2.0))
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(2.0), Inches(12.333), Inches(2.5))
     tf = txBox.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
     run = p.add_run()
     run.text = "AI SMART HEALTHCARE ASSISTANT"
-    format_text(run, "Arial", 40, True, c_teal)
+    format_text(run, "Arial", 44, True, c_teal)
     
     p2 = tf.add_paragraph()
     run2 = p2.add_run()
     run2.text = "An Intelligent Medical Assistant with ML Diagnostics & RAG Chatbot"
-    format_text(run2, "Arial", 18, False, c_white)
+    format_text(run2, "Arial", 20, False, c_white)
     
     # Presenter Details Text Box
-    txBox_details = slide.shapes.add_textbox(Inches(0.5), Inches(5.0), Inches(9.0), Inches(1.5))
+    txBox_details = slide.shapes.add_textbox(Inches(0.5), Inches(5.0), Inches(12.333), Inches(1.5))
     tf_details = txBox_details.text_frame
     p_det = tf_details.paragraphs[0]
     run_det = p_det.add_run()
@@ -76,7 +84,7 @@ def create_presentation():
         header.line.color.rgb = c_navy
         
         # Header Text
-        txBox = slide.shapes.add_textbox(Inches(0.5), Inches(0.15), Inches(9.0), Inches(0.8))
+        txBox = slide.shapes.add_textbox(Inches(0.5), Inches(0.15), Inches(12.333), Inches(0.8))
         tf = txBox.text_frame
         p = tf.paragraphs[0]
         run = p.add_run()
@@ -87,7 +95,7 @@ def create_presentation():
 
     # Slide 2: Project Overview & Objectives
     slide = add_standard_slide("Project Overview & Objectives")
-    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.5), Inches(9.0), Inches(5.0))
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.3), Inches(12.333), Inches(5.5))
     tf = txBox.text_frame
     tf.word_wrap = True
     
@@ -124,7 +132,7 @@ def create_presentation():
 
     # Slide 3: System Architecture
     slide = add_standard_slide("System Architecture")
-    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.5), Inches(9.0), Inches(5.0))
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.3), Inches(12.333), Inches(5.5))
     tf = txBox.text_frame
     tf.word_wrap = True
     
@@ -152,7 +160,7 @@ def create_presentation():
 
     # Slide 4: Database Schema (SQLite)
     slide = add_standard_slide("Database Design & Schema")
-    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.5), Inches(9.0), Inches(5.0))
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.3), Inches(12.333), Inches(5.5))
     tf = txBox.text_frame
     tf.word_wrap = True
     
@@ -181,31 +189,13 @@ def create_presentation():
 
     # Slide 5: Machine Learning Models & Performance
     slide = add_standard_slide("Machine Learning Performance")
-    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.2), Inches(9.0), Inches(1.0))
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.2), Inches(12.333), Inches(0.8))
     tf = txBox.text_frame
     p = tf.paragraphs[0]
     run = p.add_run()
     run.text = "Comparison of Supervised Classification Algorithms (132 features, 41 targets):"
     format_text(run, "Arial", 15, True, c_navy)
     
-    # Add a table for model comparison
-    rows, cols = 5, 5
-    left, top, width, height = Inches(0.5), Inches(2.0), Inches(9.0), Inches(2.2)
-    table_shape = slide.shapes.add_table(rows, cols, left, top, width, height)
-    table = table_shape.table
-    
-    # Column Headers
-    headers = ["Model", "Accuracy", "Precision", "Recall", "F1-Score"]
-    for c, h in enumerate(headers):
-        cell = table.cell(0, c)
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = c_navy
-        p = cell.text_frame.paragraphs[0]
-        run = p.add_run()
-        run.text = h
-        format_text(run, "Arial", 13, True, c_white)
-        p.alignment = PP_ALIGN.CENTER
-        
     # Read metrics from file if available, otherwise fallback
     metrics = {}
     if os.path.exists(METRICS_PATH):
@@ -222,6 +212,24 @@ def create_presentation():
             "Naive Bayes": {"Accuracy": 0.9980, "Precision": 0.9981, "Recall": 0.9980, "F1-Score": 0.9980},
             "Decision Tree": {"Accuracy": 0.8902, "Precision": 0.8950, "Recall": 0.8902, "F1-Score": 0.8903}
         }
+        
+    # Add a table for model comparison with dynamically sized rows
+    rows, cols = len(metrics) + 1, 5
+    left, top, width, height = Inches(0.5), Inches(2.0), Inches(12.333), Inches(2.5)
+    table_shape = slide.shapes.add_table(rows, cols, left, top, width, height)
+    table = table_shape.table
+    
+    # Column Headers
+    headers = ["Model", "Accuracy", "Precision", "Recall", "F1-Score"]
+    for c, h in enumerate(headers):
+        cell = table.cell(0, c)
+        cell.fill.solid()
+        cell.fill.fore_color.rgb = c_navy
+        p = cell.text_frame.paragraphs[0]
+        run = p.add_run()
+        run.text = h
+        format_text(run, "Arial", 13, True, c_white)
+        p.alignment = PP_ALIGN.CENTER
         
     # Populate table rows
     for r, (model_name, m_data) in enumerate(metrics.items(), 1):
@@ -241,12 +249,15 @@ def create_presentation():
             cell.fill.fore_color.rgb = c_light_bg
             p = cell.text_frame.paragraphs[0]
             run = p.add_run()
-            run.text = f"{m_data.get(key, 0.0)*100:.2f}%" if m_data.get(key, 0.0) <= 1.0 else f"{m_data.get(key, 0.0):.2f}%"
+            
+            val = m_data.get(key, 0.0)
+            # Handle float percentages
+            run.text = f"{val*100:.2f}%" if val <= 1.0 else f"{val:.2f}%"
             format_text(run, "Arial", 12, False, c_dark)
             p.alignment = PP_ALIGN.CENTER
             
     # Highlight Random Forest
-    txBox_note = slide.shapes.add_textbox(Inches(0.5), Inches(4.5), Inches(9.0), Inches(1.5))
+    txBox_note = slide.shapes.add_textbox(Inches(0.5), Inches(4.8), Inches(12.333), Inches(1.5))
     tf_note = txBox_note.text_frame
     p_note = tf_note.paragraphs[0]
     run_note = p_note.add_run()
@@ -255,7 +266,7 @@ def create_presentation():
 
     # Slide 6: Key Features (Including Advanced Features)
     slide = add_standard_slide("Key Features & Innovations")
-    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.3), Inches(9.0), Inches(5.2))
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.3), Inches(12.333), Inches(5.5))
     tf = txBox.text_frame
     tf.word_wrap = True
     
@@ -279,7 +290,7 @@ def create_presentation():
 
     # Slide 7: Future Scope & Enhancements
     slide = add_standard_slide("Future Scope & Enhancements")
-    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.5), Inches(9.0), Inches(5.0))
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(1.3), Inches(12.333), Inches(5.5))
     tf = txBox.text_frame
     tf.word_wrap = True
     
@@ -304,6 +315,39 @@ def create_presentation():
         run_desc = p_enh.add_run()
         run_desc.text = desc
         format_text(run_desc, "Arial", 14, False, c_dark)
+
+    # Slide 8: Q&A Slide (Blank Layout, custom widescreen design)
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    
+    # Background card
+    background = slide.shapes.add_shape(
+        1, # MSO_SHAPE.RECTANGLE
+        0, 0, prs.slide_width, prs.slide_height
+    )
+    background.fill.solid()
+    background.fill.fore_color.rgb = c_navy
+    background.line.color.rgb = c_navy
+    
+    # Thank You Text Box
+    txBox = slide.shapes.add_textbox(Inches(0.5), Inches(2.2), Inches(12.333), Inches(2.5))
+    tf = txBox.text_frame
+    tf.word_wrap = True
+    p = tf.paragraphs[0]
+    run = p.add_run()
+    run.text = "Thank You!"
+    format_text(run, "Arial", 50, True, c_teal)
+    
+    p2 = tf.add_paragraph()
+    run2 = p2.add_run()
+    run2.text = "Questions & Answers Session"
+    format_text(run2, "Arial", 24, False, c_white)
+    
+    # Final message
+    p3 = tf.add_paragraph()
+    p3.space_before = Pt(20)
+    run3 = p3.add_run()
+    run3.text = "We are open to any questions regarding the design, dataset, models, and implementation layers."
+    format_text(run3, "Arial", 14, False, c_white)
 
     # Save Presentation
     prs.save(PPT_PATH)
