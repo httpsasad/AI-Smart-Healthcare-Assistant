@@ -5,32 +5,56 @@ import re
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INFO_PATH = os.path.join(BASE_DIR, 'data', 'disease_info.json')
 
-# Simple mapping of Roman Urdu and Urdu terms to symptoms or general questions
-URDU_MAPPING = {
-    "khujli": "itching",
-    "rash": "skin_rash",
-    "danay": "skin_rash",
-    "zukam": "continuous_sneezing",
-    "cheenk": "continuous_sneezing",
-    "sardi": "chills",
-    "kanpani": "shivering",
-    "bukhar": "high_fever",
-    "thakawat": "fatigue",
-    "sardard": "headache",
-    "sar dard": "headache",
-    "ulti": "vomiting",
-    "matli": "nausea",
-    "khansi": "cough",
-    "saans": "breathlessness",
-    "pet dard": "stomach_pain",
-    "sine me dard": "chest_pain",
-    "chati me dard": "chest_pain",
-    "kamzori": "weakness_in_limbs",
-    "chakkar": "dizziness",
-    "kabz": "constipation",
-    "pechish": "diarrhoea",
-    "dast": "diarrhoea",
-    "pyaas": "dehydration"
+# Regex-based symptom patterns mapping English and Roman Urdu inputs to system symptom keys
+SYMPTOM_PATTERNS = {
+    "headache": [
+        r"head\s*ache", r"headache", r"pain\s*in\s*head",
+        r"sar\s*(me|mai|m)?\s*(bhot|bohot|bahut|boht)?\s*(dard|drd)"
+    ],
+    "restlessness": [
+        r"restless", r"insomnia", r"sleep\s*less", r"no\s*sleep", r"cannot\s*sleep",
+        r"n[e]?end\s*(b)?\s*(ni|nahi|nahin|na|ai|aye)"
+    ],
+    "high_fever": [
+        r"fever", r"high\s*temp", r"feverish",
+        r"bukhar", r"bokhar", r"tap"
+    ],
+    "cough": [
+        r"cough", r"khansi", r"khans"
+    ],
+    "itching": [
+        r"itch", r"khujli", r"khaj", r"kharish"
+    ],
+    "skin_rash": [
+        r"rash", r"spots", r"danay", r"dane", r"surkh"
+    ],
+    "vomiting": [
+        r"vomit", r"ulti", r"kai"
+    ],
+    "nausea": [
+        r"nausea", r"matli", r"dil\s*kharab", r"ghabrana"
+    ],
+    "fatigue": [
+        r"fatigue", r"tired", r"weak", r"thakawat", r"thak", r"kamzori"
+    ],
+    "breathlessness": [
+        r"breath", r"saans", r"sans", r"dama"
+    ],
+    "chest_pain": [
+        r"chest\s*pain", r"sine\s*(me|mai|m)?\s*dard", r"seene\s*(me|mai|m)?\s*dard", r"chati\s*(me|mai|m)?\s*dard"
+    ],
+    "stomach_pain": [
+        r"stomach\s*pain", r"stomach\s*ache", r"belly\s*pain", r"pet\s*(me|mai|m)?\s*dard", r"pait\s*(me|mai|m)?\s*dard"
+    ],
+    "joint_pain": [
+        r"joint\s*pain", r"jodon\s*(me|mai|m)?\s*dard", r"haddiyon\s*(me|mai|m)?\s*dard"
+    ],
+    "diarrhoea": [
+        r"diarrhea", r"diarrhoea", r"dast", r"pechish", r"loose\s*motion"
+    ],
+    "constipation": [
+        r"constipation", r"kabz"
+    ]
 }
 
 class MedicalChatbot:
@@ -75,21 +99,22 @@ class MedicalChatbot:
                 "⚠️ *Disclaimer: I am an AI, not a doctor. In case of emergency, please consult a healthcare professional.*"
             )
             
-        # Detect symptoms in user query (English + Urdu translation)
+        # Detect symptoms in user query (English + Urdu regex patterns)
         matched_symptoms = set()
         
-        # Check for English symptom keywords
-        # We will loop through the symptoms list and see if they appear in the query
+        # 1. Check for raw English symptom keywords
         from data.generate_dataset import SYMPTOMS
         for sym in SYMPTOMS:
             sym_clean = sym.replace("_", " ")
             if sym_clean in cleaned_query or sym in cleaned_query:
                 matched_symptoms.add(sym)
                 
-        # Check for Urdu mapping
-        for urdu_word, eng_sym in URDU_MAPPING.items():
-            if urdu_word in cleaned_query:
-                matched_symptoms.add(eng_sym)
+        # 2. Check for regex-based symptom patterns (bilingual)
+        for sym_key, patterns in SYMPTOM_PATTERNS.items():
+            for pattern in patterns:
+                if re.search(pattern, cleaned_query):
+                    matched_symptoms.add(sym_key)
+                    break
 
         # If we matched symptoms, retrieve matching diseases
         if matched_symptoms:
