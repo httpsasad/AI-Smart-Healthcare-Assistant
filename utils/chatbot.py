@@ -54,6 +54,11 @@ SYMPTOM_PATTERNS = {
     ],
     "constipation": [
         r"constipation", r"kabz"
+    ],
+    "muscle_pain": [
+        r"muscle\s*pain", r"body\s*pain", r"body\s*ache",
+        r"jism\s*(me|mai|m)?\s*(bhot|bohot|bahut|boht)?\s*(dard|drd)",
+        r"badan\s*(me|mai|m)?\s*(bhot|bohot|bahut|boht)?\s*(dard|drd)"
     ]
 }
 
