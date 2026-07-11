@@ -36,6 +36,40 @@ st.markdown("""
         font-family: 'Outfit', sans-serif;
     }
     
+    /* Main App Background Styling */
+    .stApp {
+        background: linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 100%);
+    }
+    
+    /* Custom Styling for Sidebar */
+    [data-testid="stSidebar"] {
+        background-color: #0F172A !important;
+        border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    [data-testid="stSidebar"] * {
+        color: #F1F5F9 !important;
+    }
+
+    [data-testid="stSidebar"] select {
+        background-color: #1E293B !important;
+        color: #F1F5F9 !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+    [data-testid="stSidebar"] div[role="radiogroup"] label {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        padding: 8px 12px;
+        margin-bottom: 8px;
+        transition: background 0.2s ease;
+    }
+
+    [data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
     /* Premium Gradient Header */
     .premium-header {
         background: linear-gradient(135deg, #1E3A8A 0%, #10B981 100%);
@@ -48,48 +82,112 @@ st.markdown("""
     
     /* Glassmorphism Cards */
     .glass-card {
-        background: rgba(255, 255, 255, 0.7);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
         border-radius: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.4);
         padding: 24px;
         margin-bottom: 20px;
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+        box-shadow: 0 10px 30px 0 rgba(31, 38, 135, 0.05);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     
     .glass-card:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.1);
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px 0 rgba(31, 38, 135, 0.08);
+    }
+    
+    /* Standard Forms Container Styling */
+    div.stForm {
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        padding: 30px !important;
+        box-shadow: 0 10px 30px 0 rgba(31, 38, 135, 0.05);
+    }
+    
+    /* Custom Button Styling */
+    div.stButton > button {
+        background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%) !important;
+        color: white !important;
+        border: none !important;
+        padding: 10px 24px !important;
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 14px 0 rgba(30, 58, 138, 0.3) !important;
+        transition: all 0.2s ease !important;
+        width: 100%;
+    }
+    
+    div.stButton > button:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px 0 rgba(30, 58, 138, 0.4) !important;
+        background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%) !important;
+    }
+
+    div.stButton > button:active {
+        transform: translateY(0px) !important;
+    }
+
+    /* Primary Forms Submit Button Styling */
+    button[data-testid="stFormSubmitButton"] {
+        background: linear-gradient(135deg, #10B981 0%, #059669 100%) !important;
+        color: white !important;
+        border: none !important;
+        padding: 10px 24px !important;
+        border-radius: 12px !important;
+        font-weight: 600 !important;
+        box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3) !important;
+        transition: all 0.2s ease !important;
+        width: 100%;
+    }
+
+    button[data-testid="stFormSubmitButton"]:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px 0 rgba(16, 185, 129, 0.4) !important;
+        background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
     }
     
     /* Quick Metric Tags */
     .metric-val {
-        font-size: 1.8rem;
+        font-size: 2rem;
         font-weight: 700;
         color: #1E3A8A;
+        margin-top: 5px;
     }
     
     .metric-label {
-        font-size: 0.9rem;
-        color: #6B7280;
+        font-size: 0.85rem;
+        color: #64748B;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.08em;
+        font-weight: 600;
     }
     
     /* Badges */
     .badge {
-        padding: 6px 12px;
+        padding: 6px 16px;
         border-radius: 20px;
         font-size: 0.85rem;
         font-weight: 600;
         display: inline-block;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
     
-    .badge-low { background-color: #D1FAE5; color: #065F46; }
-    .badge-mod { background-color: #FEF3C7; color: #92400E; }
-    .badge-high { background-color: #FEE2E2; color: #991B1B; }
+    .badge-low { background-color: #D1FAE5; color: #065F46; border: 1px solid #A7F3D0; }
+    .badge-mod { background-color: #FEF3C7; color: #92400E; border: 1px solid #FDE68A; }
+    .badge-high { background-color: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    
+    /* Customizing Streamlit Tabs */
+    button[data-baseweb="tab"] {
+        font-weight: 600 !important;
+        color: #64748B !important;
+        font-size: 1rem !important;
+    }
+    button[aria-selected="true"] {
+        color: #1E3A8A !important;
+    }
 </style>
 """, unsafe_allow_html=True)
 
