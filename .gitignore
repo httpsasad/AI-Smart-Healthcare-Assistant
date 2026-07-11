@@ -4,4 +4,3 @@ __pycache__/
 database/database.db
 reports/*.pdf
 .DS_Store
-.streamlit/
