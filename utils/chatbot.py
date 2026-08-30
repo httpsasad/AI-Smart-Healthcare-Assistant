@@ -189,7 +189,12 @@ class MedicalChatbot:
                 response += "⚠️ **Important Medical Disclaimer:** This advice is for informational purposes only. Please consult a doctor."
                 return response
 
-        # Fallback if no matching symptom or disease found
+        # Attempt Google Gemini LLM fallback if no local symptom matched
+        gemini_response = self._query_gemini_fallback(user_query)
+        if gemini_response:
+            return gemini_response
+
+        # Default local fallback if no matching symptom, disease, or LLM response found
         return (
             "🤖 **AI Medical Chatbot:**\n\n"
             "I couldn't identify specific symptoms or diseases in your query. "
@@ -197,3 +202,47 @@ class MedicalChatbot:
             "If you want to know about a specific disease like *Diabetes* or *Malaria*, just ask me: *'What is Diabetes?'* or *'Mujhe malaria ke bare me batao'*.\n\n"
             "⚠️ *Disclaimer: I am an AI, not a doctor. Please consult a physician in case of severe health issues.*"
         )
+
+    def _query_gemini_fallback(self, user_query):
+        """
+        Fallback method querying Google Gemini Flash API when local RAG finds no symptom match.
+        """
+        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        if not api_key:
+            return None
+            
+        try:
+            # Try official google-genai SDK first
+            from google import genai
+            client = genai.Client(api_key=api_key)
+            prompt = (
+                f"You are an empathetic, clinical AI Medical Assistant. "
+                f"The patient is asking: '{user_query}'. "
+                f"Provide clear, informative, and safe guidance in the language used by the patient (English or Roman Urdu). "
+                f"Always end with a bold medical disclaimer stating that this advice is for informational purposes and they should consult a certified physician."
+            )
+            response = client.models.generate_content(
+                model='gemini-2.5-flash',
+                contents=prompt
+            )
+            if response and hasattr(response, 'text') and response.text:
+                return "✨ **AI Medical Assistant (Powered by Gemini LLM)**\n\n" + response.text
+        except Exception as e1:
+            try:
+                # Fallback to google.generativeai
+                import google.generativeai as ggen
+                ggen.configure(api_key=api_key)
+                model = ggen.GenerativeModel('gemini-1.5-flash')
+                prompt = (
+                    f"You are an empathetic, clinical AI Medical Assistant. "
+                    f"The patient is asking: '{user_query}'. "
+                    f"Provide clear, informative, and safe guidance in the language used by the patient (English or Roman Urdu). "
+                    f"Always end with a bold medical disclaimer stating that this advice is for informational purposes and they should consult a certified physician."
+                )
+                res = model.generate_content(prompt)
+                if res and hasattr(res, 'text') and res.text:
+                    return "✨ **AI Medical Assistant (Powered by Gemini LLM)**\n\n" + res.text
+            except Exception as e2:
+                print(f"Gemini API query error: {e1} / {e2}")
+        return None
+

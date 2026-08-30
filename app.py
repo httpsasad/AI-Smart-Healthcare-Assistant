@@ -15,6 +15,8 @@ import database.db_manager as db
 import utils.pdf_generator as pdf
 # Chatbot Import
 import utils.chatbot as cb
+# Email Service Import
+import utils.email_service as email_svc
 
 # Initialize database
 db.init_db()
@@ -352,7 +354,27 @@ elif choice == L["diagnostic"]:
                     pdf_reader = PdfReader(uploaded_file)
                     report_text = ""
                     for page in pdf_reader.pages:
-                        report_text += page.extract_text()
+                        extracted = page.extract_text()
+                        if extracted:
+                            report_text += extracted
+                        
+                    ocr_used = False
+                    if len(report_text.strip()) < 20:
+                        try:
+                            import pytesseract
+                            from pdf2image import convert_from_bytes
+                            images = convert_from_bytes(uploaded_file.getvalue())
+                            ocr_text = ""
+                            for img in images:
+                                ocr_text += pytesseract.image_to_string(img)
+                            if len(ocr_text.strip()) > 0:
+                                report_text = ocr_text
+                                ocr_used = True
+                        except Exception:
+                            pass
+
+                    if ocr_used:
+                        st.info("ℹ️ Scanned PDF / Image report detected — Processed using OCR Engine.")
                         
                     # Extract symptoms matching
                     found_symptoms = []
@@ -650,6 +672,7 @@ elif choice == L["reminders"]:
             app_date = st.date_input("Appointment Date", min_value=datetime.today())
             app_time = st.time_input("Appointment Time")
             notes = st.text_area("Notes / Reasons").strip()
+            send_email_noti = st.checkbox("📧 Send Email Confirmation", value=True)
             
             submitted = st.form_submit_button("Save Reminder", use_container_width=True)
             
@@ -660,6 +683,13 @@ elif choice == L["reminders"]:
                     date_str = app_date.strftime("%Y-%m-%d")
                     time_str = app_time.strftime("%H:%M")
                     db.save_reminder(st.session_state.user_id, doc_name, date_str, time_str, notes)
+                    
+                    if send_email_noti and st.session_state.email:
+                        _, email_msg = email_svc.send_appointment_email(
+                            st.session_state.email, doc_name, date_str, time_str, notes
+                        )
+                        st.toast(email_msg, icon="📧")
+                        
                     st.success(f"Reminder saved for Dr. {doc_name}!")
                     st.rerun()
         st.markdown('</div>', unsafe_allow_html=True)
