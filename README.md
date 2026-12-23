@@ -120,10 +120,8 @@ streamlit run app.py
 
 ---
 
-## 👤 Default Administrator Credentials
-For initial access to the Admin Panel, log in using:
-* **Username/Email**: `admin`
-* **Password**: `admin123`
+## 👤 Administrator Access
+Set the administrator credentials via environment variables before first run (for example `ADMIN_EMAIL` and `ADMIN_PASSWORD` in a local `.env` file that is not committed to Git). Do not commit real credentials to this repository.
 
 ---
 
