@@ -17,6 +17,25 @@ A professional, end-to-end AI-powered healthcare platform designed for patient s
 
 ---
 
+## Screenshots
+
+> Captured locally with a demo account and demo symptom input. Model output is educational only and not medical advice.
+
+![Home](screenshots/home.png)
+*Home / feature overview.*
+
+![Symptom checker](screenshots/symptom-checker.png)
+*Symptom checker / diagnostics entry.*
+
+![Example diagnosis result](screenshots/diagnosis-result.png)
+*Example result from demo symptoms using the bundled model (educational demo only).*
+
+![AI chatbot](screenshots/chatbot.png)
+*AI chatbot example response, with disclaimer.*
+
+![Dashboard](screenshots/dashboard.png)
+*Dashboard with BMI analyzer and diagnostic history for the local demo account.*
+
 ## 🛠️ Technology Stack
 * **Frontend UI**: Streamlit, Custom HTML5 components, CSS3 (Outfit Google Fonts, Glassmorphism, tailored gradients)
 * **Database**: SQLite3 (relational tables for logs, feedback, history, appointments, users)
